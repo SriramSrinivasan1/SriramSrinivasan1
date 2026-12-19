@@ -49,16 +49,17 @@ Every project ended with a presentation to a senior stakeholder. Every deliverab
 - Translated the results into a **practitioner's brief and slide deck** for ARCeH's Board Member, recommending a low-cost re-analysis before shifting clean-cooking resources
  
 ---
- 
-### [☁️ Healthcare Data Warehouse on AWS](https://github.com/SriramSrinivasan1/Healthcare-AWS-Cloud)
-**`AWS · Synthea · FHIR · SQL · Data Engineering · Cloud Analytics `**
- 
-> An end-to-end clinical analytics pipeline on AWS, from synthetic patient records to dashboard.
- 
-- Built a **Python ETL pipeline** that flattens **112 synthetic Synthea patient records** in HL7 FHIR R4 format into 4 analytics-ready tables covering **1,148 diagnoses, 2,650 prescriptions and 27,199 lab results**
-- Designed a **serverless star schema warehouse** on **Amazon S3, AWS Glue and Athena**, with SQL views that clean and standardize diagnoses, medications and lab results
-- Wrote **5 population health SQL analyses** and a **Tableau dashboard** covering chronic disease prevalence, diagnosis-to-treatment patterns and diabetic outreach, flagging **3 of 8 diabetic patients** with HbA1c above 6.5%
- 
+
+### [☁️ Ask Your Patient Data — AI Clinical Analytics on AWS](https://github.com/SriramSrinivasan1/FHIR-Lakehouse-Cloud)
+**`AWS Lambda · S3 · Athena · Amazon Bedrock · Text-to-SQL · Streamlit · FHIR`**
+
+> Ask a question about the patient population in plain English and get the answer in seconds, no SQL needed.
+
+- Built an **event-driven serverless pipeline** (S3 → Lambda → Parquet) that automatically turns **112 synthetic FHIR R4 patient records** into 4 tables covering **3,418 diagnoses, 3,221 prescriptions and 34,024 lab and vital readings**, at **$0 when idle**
+- Built a **text-to-SQL assistant on Amazon Bedrock (Claude)** that answers clinical questions in plain English, with **PII guardrails**, read-only safety checks and a **Streamlit chat app**
+- Benchmarked it on **12 clinical questions (12/12 matched hand-written answers)** and **4 security attacks (4/4 blocked)**, at ~355 KB of data scanned per question
+- *Upgraded from my earlier [Healthcare Data Warehouse on AWS](https://github.com/SriramSrinivasan1/Healthcare-AWS-Cloud) project*
+
 ---
  
 ### [🧬 Public Health & Cancer Screening Analytics — TruBridge](https://github.com/SriramSrinivasan1/TruBridge-Healthcare-Data-Analytics)
